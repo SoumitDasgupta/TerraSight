@@ -123,3 +123,21 @@ Tracks milestone execution, test verification, changed files, GitHub checkpoint 
 - `frontend/src/components/TopBar.jsx`
 - `frontend/src/App.jsx`
 - `docs/BUILD_LOG.md`
+- **Commit:** `ad6eae4` (pushed to `origin/main`)
+
+---
+
+## M10 — Release Package & Documentation
+
+- **Goal:** Provide Windows setup/run instructions, architecture notes, optional credentials table, 3–4 minute hackathon demo script, and known limitations in `docs/RELEASE_GUIDE.md`.
+- **Date:** 2026-12-28
+
+### Verification
+- Backend tests: **82 passed, 1 warning** (all existing GIS/AMCBI + new SQLite, provider, scoring tests green).
+- Frontend lint (`oxlint`): **0 warnings, 0 errors** across 25 files.
+- Frontend build (`vite build`): **Passed**.
+- Untracked PDF `TerraSight_Market_Ready_Product_and_Antigravity_Build_Plan.pdf` preserved untouched.
+
+### Changed Files
+- `docs/RELEASE_GUIDE.md`
+- `docs/BUILD_LOG.md`
