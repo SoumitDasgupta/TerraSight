@@ -1,0 +1,40 @@
+# TerraSight Build Log
+
+Tracks milestone execution, test verification, changed files, GitHub checkpoint commits, and known issues per the *TerraSight Market-Ready Product & Antigravity Execution Plan*.
+
+---
+
+## M0 — Audit & Baseline
+
+- **Goal:** Inspect existing repository structure, git state/remotes, backend/frontend dependencies, GIS workflows, secrets hygiene, and baseline test/lint/build status. Fix minor hygiene issues (`.gitignore`, `frontend/.env.example`).
+- **Date:** 2026-12-28
+- **Branch / Remote:** `main` → `https://github.com/SoumitDasgupta/TerraSight.git`
+- **Baseline commit:** `d77b5ad` ("Update README with polished TerraSight documentation")
+
+### Audit Findings
+- **Frontend:** React 19.2.8 + Vite 8.2.0 + Leaflet 1.9.4 + `react-leaflet` 5.0.0 + `leaflet-draw` + `lucide-react` + `axios` + `oxlint`. Fonts: Geist Variable, Geist Mono Variable, Space Grotesk Variable.
+- **Backend:** FastAPI + Uvicorn + Pydantic + `earthengine-api` + `python-dotenv` + `httpx` + `pytest`. Python 3.13.3 in `backend/.venv`.
+- **GIS / Satellite Pipeline (preserved):**
+  - `backend/app/services/amcbi.py` (AMCBI with L2A-calibrated `K_MIN=0.42`, `K_MAX=1.0`)
+  - `backend/app/services/change_detection.py` (bi-temporal change detection with SSE streaming)
+  - `backend/app/services/change_filters.py` (hysteresis margin `0.02`, MMU `11` px)
+  - `backend/app/services/normalization.py` (PIF mean-sigma normalization)
+  - `backend/app/services/wetland.py` (Bhoj Wetland distance-ring encroachment analysis)
+  - `backend/app/services/timeseries.py`, `inspector.py`, `accuracy.py`, `benchmarks.py`
+- **Secrets hygiene:** `backend/.env` and `frontend/.env` exist locally and are gitignored. No secrets tracked in git.
+- **Issues logged during audit:**
+  1. `.gitignore` line 1 contained malformed prefix `python -m venv .venv__pycache__/`. **Fixed.**
+  2. `frontend/.env.example` line 1 had concatenated URL + comment. **Fixed.**
+  3. `backend/app/main.py` OpenAPI title still references `MapMaxxing`. (To update in M1.)
+  4. `backend/routers/change_detection.py` CSV export filename still references `mapmaxxing_report`. (To update in M7/M8.)
+  5. `TerraSight_Market_Ready_Product_and_Antigravity_Build_Plan.pdf` is untracked in repo root — preserved untouched and not staged.
+
+### Baseline Verification
+- Backend tests (`backend/.venv/Scripts/python.exe -m pytest tests/ -q` from `backend/`): **69 passed, 1 warning** (8.02s).
+- Frontend lint (`npm run lint` in `frontend/`): **0 warnings, 0 errors**.
+- Frontend build (`npm run build` in `frontend/`): **Passed** (11.89s).
+
+### Changed Files
+- `.gitignore`
+- `frontend/.env.example`
+- `docs/BUILD_LOG.md`
