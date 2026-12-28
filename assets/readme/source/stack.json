@@ -1,0 +1,24 @@
+{
+  "title": "Technology Stack & Module Runtime",
+  "subtitle": "Google Earth Engine remote sensing core, FastAPI streaming API, and React/Leaflet observatory UI",
+  "palette": {
+    "bg": "#070D10",
+    "card": "#0C1418",
+    "border": "#1D2F36",
+    "fg": "#E8EFEC",
+    "muted": "#8EA4AA",
+    "accent": "#00E5FF",
+    "accent2": "#FFC300"
+  },
+  "cols": 4,
+  "items": [
+    { "name": "Python 3.14+", "slug": "python", "color": "#3776AB", "role": "AMCBI Geo Engine" },
+    { "name": "FastAPI 0.2", "slug": "fastapi", "color": "#009688", "role": "REST, SSE & Exports" },
+    { "name": "Earth Engine", "slug": "googleearth", "color": "#4285F4", "role": "S2_SR_HARMONIZED" },
+    { "name": "Pydantic v2", "slug": "pydantic", "color": "#E92063", "role": "Validated AOI Rules" },
+    { "name": "React 19", "slug": "react", "color": "#61DAFB", "role": "React 19 Workbench" },
+    { "name": "Leaflet", "slug": "leaflet", "color": "#199900", "role": "Draw, Layers & Swipe" },
+    { "name": "Vite 8", "slug": "vite", "color": "#9135FF", "role": "ESM Bundle + HMR" },
+    { "name": "Pytest 9", "slug": "pytest", "color": "#0A9EDC", "role": "69 Unit & API Tests" }
+  ]
+}

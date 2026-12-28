@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="552" viewBox="0 0 1200 552" role="img" aria-labelledby="title desc">
+  <title id="title">Why AMCBI Outperforms Legacy Built-up Indices</title>
+  <desc id="desc">CORE ENGINE CAPABILITIES — Why AMCBI Outperforms Legacy Built-up Indices</desc>
+  <rect x="1" y="1" width="1198" height="550" rx="26" fill="#070D10" stroke="#1D2F36" stroke-width="1.5"/>
+  <text x="56" y="46" fill="#00E5FF" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="16" font-weight="700" letter-spacing="2.2">CORE ENGINE CAPABILITIES</text>
+  <text x="56" y="92" fill="#E8EFEC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="800" letter-spacing="-0.8">Why AMCBI Outperforms Legacy Built-up Indices</text>
+  
+  <g>
+    <rect x="56" y="128" width="534" height="176" rx="18" fill="#0C1418" stroke="#1D2F36" stroke-width="1.5"/>
+    <rect x="82" y="150" width="154" height="28" rx="14" fill="#00E5FF" fill-opacity="0.16"/>
+    <text x="94" y="169" fill="#00E5FF" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="15" font-weight="700">EQ. 1-3 · L2A</text>
+    <circle cx="554" cy="162" r="8" fill="#00E5FF"/>
+    <text x="82" y="204" fill="#E8EFEC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="740">Threshold-Free AMCBI Constraint</text>
+    <text x="82" y="232" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">Combines (SWIR1+Red)/(NIR+Blue) with k =</text>
+    <text x="82" y="256" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">Blue/SWIR1 in [0.42, 1.0] tuned for Sentinel-2</text>
+    <text x="82" y="280" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">L2A reflectance.</text>
+  </g>
+
+  <g>
+    <rect x="610" y="128" width="534" height="176" rx="18" fill="#0C1418" stroke="#1D2F36" stroke-width="1.5"/>
+    <rect x="636" y="150" width="144" height="28" rx="14" fill="#FFC300" fill-opacity="0.16"/>
+    <text x="648" y="169" fill="#FFC300" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="15" font-weight="700">NOISE FILTER</text>
+    <circle cx="1108" cy="162" r="8" fill="#FFC300"/>
+    <text x="636" y="204" fill="#E8EFEC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="740">PIF Normalisation &amp; Hysteresis</text>
+    <text x="636" y="232" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">Aligns Period 1 onto Period 2 via 50% stable</text>
+    <text x="636" y="256" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">pixels, +/-0.02 margin, and an 11-px (1100 m2)</text>
+    <text x="636" y="280" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">speckle MMU.</text>
+  </g>
+
+  <g>
+    <rect x="56" y="324" width="534" height="176" rx="18" fill="#0C1418" stroke="#1D2F36" stroke-width="1.5"/>
+    <rect x="82" y="346" width="154" height="28" rx="14" fill="#FF2D2D" fill-opacity="0.16"/>
+    <text x="94" y="365" fill="#FF2D2D" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="15" font-weight="700">SHORELINE GIS</text>
+    <circle cx="554" cy="358" r="8" fill="#FF2D2D"/>
+    <text x="82" y="400" fill="#E8EFEC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="740">MNDWI Buffer Ring Profiling</text>
+    <text x="82" y="428" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">Extracts dynamic open-water boundaries and</text>
+    <text x="82" y="452" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">tracks urbanization across 0-500m, 500-1000m,</text>
+    <text x="82" y="476" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">1-2km, and &gt;2km rings.</text>
+  </g>
+
+  <g>
+    <rect x="610" y="324" width="534" height="176" rx="18" fill="#0C1418" stroke="#1D2F36" stroke-width="1.5"/>
+    <rect x="636" y="346" width="144" height="28" rx="14" fill="#22C55E" fill-opacity="0.16"/>
+    <text x="648" y="365" fill="#22C55E" font-family="ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace" font-size="15" font-weight="700">LAB + EXPORT</text>
+    <circle cx="1108" cy="358" r="8" fill="#22C55E"/>
+    <text x="636" y="400" fill="#E8EFEC" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="24" font-weight="740">Separability Lab &amp; 4 GIS Formats</text>
+    <text x="636" y="428" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">Runs Otsu NDBI/NBI/BAEI benchmarks, SDI/BD/JM</text>
+    <text x="636" y="452" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">&amp; Pontius metrics, SSE telemetry, CSV, SHP,</text>
+    <text x="636" y="476" fill="#8EA4AA" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="18">GeoJSON &amp; GeoTIFF.</text>
+  </g>
+</svg>

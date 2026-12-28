@@ -1,0 +1,12 @@
+flowchart TD
+  A["AOI Polygon + Year 1 / Year 2 + Matched Season"] --> B["Sentinel-2 L2A Harmonized (B2, B3, B4, B8, B11, B12)"]
+  B --> C["Cloud Mask (SCL / Cloud Score+ / Hybrid) -> Median Composite"]
+  C --> D["Intersect Cloud-Free Mask + 50% PIF Period 1 Normalisation"]
+  D --> E["Eq. 1 AMCBI* = ((SWIR1+Red)-(NIR+Blue)) / ((SWIR1+Red)+(NIR+Blue))"]
+  D --> F["Eq. 2 Constraint Ratio k = Blue / SWIR1"]
+  E --> G(["Eq. 3 Gate: AMCBI* > 0 & 0.42 <= k <= 1.0"])
+  F --> G
+  G -->|"Bi-temporal Change"| H["Symmetric +/-0.02 Hysteresis + 11-px MMU -> Gain / Loss / Stats"]
+  G -->|"Wetland Profiling"| I["MNDWI > 0.1 (>=200 px) -> UTM 25m Distance Rings (0-500m..>2km)"]
+  H --> J["FastAPI SSE + XYZ Tiles + CSV / SHP / GeoJSON / GeoTIFF"]
+  I --> J

@@ -1,0 +1,25 @@
+{
+  "mode": "split-proof",
+  "eyebrow": "SENTINEL-2 L2A · EARTH ENGINE · FASTAPI",
+  "title": "MapMaxxing",
+  "subtitle": "Bi-temporal urban change & wetland encroachment observatory via calibrated Eq. 1-3 AMCBI.",
+  "tags": ["Python 3.14", "FastAPI", "React 19", "Leaflet"],
+  "palette": {
+    "bg": "#070D10",
+    "card": "#0C1418",
+    "border": "#1D2F36",
+    "fg": "#E8EFEC",
+    "muted": "#8EA4AA",
+    "accent": "#00E5FF",
+    "accent2": "#FFC300"
+  },
+  "proof": {
+    "title": "AMCBI Core Pipeline",
+    "cards": [
+      { "badge": "0.42 <= k <= 1.0", "title": "L2A Constraint", "sub": "Eliminates bare soil", "color": "#00E5FF" },
+      { "badge": "+13.9% BHOJ", "title": "PIF + Hysteresis", "sub": "54.85 -> 62.45 km2", "color": "#FFC300" },
+      { "badge": "4 SHORELINE RINGS", "title": "MNDWI Buffer", "sub": "-2.0% shore to +17.4%", "color": "#FF2D2D" },
+      { "badge": "F1 0.95 - 0.97", "title": "6-Site Table 3", "sub": "69 unit/API tests pass", "color": "#22C55E" }
+    ]
+  }
+}

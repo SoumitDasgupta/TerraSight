@@ -1,0 +1,30 @@
+direction: down
+
+frontend: "Observatory UI (React 19 · Vite 8 · Leaflet + Draw + Swipe)" {
+  dock: "ControlDock (Setup · Layers · Calibrate)"
+  drawer: "AnalyticsDrawer (Overview · Index Lab · Trajectory · Probe)"
+}
+
+api: "FastAPI Service Layer (app/routers/change_detection.py)" {
+  detect: "POST /api/change-detection & /stream (SSE)"
+  lab: "POST /timeseries · /inspect-point · /accuracy-assessment"
+  exports: "GET /export-csv · POST /export (SHP · GeoJSON · GeoTIFF)"
+}
+
+pipeline: "AMCBI + Noise Hardening Pipeline (backend/app/services/)" {
+  step1: "S2_SR_HARMONIZED + SCL / Cloud Score+ -> 50% PIF Normalisation"
+  step2: "Eq. 1-3 AMCBI (0.42 <= k <= 1.0) -> +/-0.02 Hysteresis & 11-px MMU"
+  step1 -> step2
+}
+
+downstream: "Downstream Modules & Earth Engine Cloud" {
+  wetland: "Wetland MNDWI Rings (25m UTM)"
+  bench: "NDBI / NBI / BAEI + SDI / BD / JM"
+  gee: "Google Earth Engine (OAuth 2 / SA)"
+}
+
+frontend -> api: "AOI GeoJSON + Calibrated Params (REST / SSE + XYZ Tiles)"
+api -> pipeline: "Matched Dry-Season Windows + Common Cloud-Free Grid"
+pipeline.step2 -> downstream.wetland: "MNDWI > 0.1"
+pipeline.step2 -> downstream.bench: "Sample Stats"
+pipeline.step1 <-> downstream.gee: "Compute"

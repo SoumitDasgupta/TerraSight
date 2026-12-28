@@ -1,0 +1,74 @@
+import { useEffect, useRef } from 'react'
+import { useMap } from 'react-leaflet'
+import L from 'leaflet'
+import 'leaflet-draw'
+import 'leaflet-draw/dist/leaflet.draw.css'
+
+const AOI_STYLE = {
+  color: '#00e5ff',
+  weight: 2,
+  dashArray: '6 4',
+  fillColor: '#00e5ff',
+  fillOpacity: 0.05,
+}
+
+export default function AoiDrawControl({ aoi, onAoiChange }) {
+  const map = useMap()
+  const groupRef = useRef(null)
+
+  useEffect(() => {
+    const drawnItems = new L.FeatureGroup()
+    map.addLayer(drawnItems)
+    groupRef.current = drawnItems
+
+    const drawControl = new L.Control.Draw({
+      position: 'topleft',
+      draw: {
+        // showArea on polygons triggers a known leaflet-draw crash against
+        // Leaflet 1.9 (readableArea reads an undefined unit table).
+        polygon: { showArea: false, allowIntersection: false, shapeOptions: AOI_STYLE },
+        rectangle: { showArea: false, shapeOptions: AOI_STYLE },
+        polyline: false,
+        circle: false,
+        marker: false,
+        circlemarker: false,
+      },
+      edit: { featureGroup: drawnItems, edit: false },
+    })
+    map.addControl(drawControl)
+
+    const handleCreated = (event) => {
+      drawnItems.clearLayers()
+      drawnItems.addLayer(event.layer)
+      onAoiChange(event.layer.toGeoJSON().geometry)
+    }
+
+    const handleDeleted = () => {
+      if (drawnItems.getLayers().length === 0) onAoiChange(null)
+    }
+
+    map.on(L.Draw.Event.CREATED, handleCreated)
+    map.on(L.Draw.Event.DELETED, handleDeleted)
+
+    return () => {
+      map.off(L.Draw.Event.CREATED, handleCreated)
+      map.off(L.Draw.Event.DELETED, handleDeleted)
+      map.removeControl(drawControl)
+      map.removeLayer(drawnItems)
+    }
+  }, [map, onAoiChange])
+
+  useEffect(() => {
+    const group = groupRef.current
+    if (!group) return
+
+    const current = group.getLayers()[0]
+    const currentGeometry = current ? JSON.stringify(current.toGeoJSON().geometry) : null
+    if (currentGeometry === JSON.stringify(aoi ?? null)) return
+
+    group.clearLayers()
+    if (aoi) group.addLayer(L.geoJSON(aoi, { style: AOI_STYLE }))
+  }, [aoi])
+
+  return null
+}

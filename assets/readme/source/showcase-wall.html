@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 700px; background: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; color: #E8EFEC; overflow: hidden; }
+  .wall {
+    width: 1200px;
+    height: 700px;
+    border-radius: 22px;
+    border: 1.5px solid #1D2F36;
+    background: linear-gradient(160deg, #070D10 0%, #0A1317 100%);
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 18px;
+  }
+  .card {
+    background: #0C1418;
+    border: 1.2px solid #1D2F36;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-head {
+    height: 34px;
+    padding: 0 14px;
+    background: #101B21;
+    border-bottom: 1px solid #1D2F36;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .tag {
+    font-size: 10.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(0, 229, 255, 0.12);
+    color: #00E5FF;
+  }
+  .img-wrap {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    background: #070D10;
+  }
+  .img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .crop-right img {
+    object-position: right center;
+  }
+</style>
+</head>
+<body>
+<div class="wall">
+  <div class="card">
+    <div class="card-head">
+      <span>01 · OBSERVATORY &amp; PIF NORMALISATION</span>
+      <span class="tag" style="color:#FFC300;background:rgba(255,195,0,0.14);">+13.9% BHOJ REF</span>
+    </div>
+    <div class="img-wrap">
+      <img src="./captures/workbench-overview.png" alt="Workbench Overview">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <span>02 · SHORELINE ENCROACHMENT PROFILE</span>
+      <span class="tag" style="color:#FF2D2D;background:rgba(255,45,45,0.14);">-2% TO +17.4%</span>
+    </div>
+    <div class="img-wrap">
+      <img src="./captures/workbench-shoreline.png" alt="Wetland Shoreline Distance Gradient">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <span>03 · INDEX LAB · K SCATTER &amp; TABLE 3</span>
+      <span class="tag">F1 0.95–0.97</span>
+    </div>
+    <div class="img-wrap">
+      <img src="./captures/workbench-index-lab.png" alt="Blue vs SWIR1 Index Lab">
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <span>04 · ACCURACY, SDI &amp; AUTO K-CALIBRATION</span>
+      <span class="tag" style="color:#22C55E;background:rgba(34,197,94,0.14);">K_MIN 0.426</span>
+    </div>
+    <div class="img-wrap">
+      <img src="./captures/workbench-calibrate.png" alt="Accuracy Assessment and K Calibration">
+    </div>
+  </div>
+</div>
+</body>
+</html>
