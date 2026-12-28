@@ -100,3 +100,26 @@ Tracks milestone execution, test verification, changed files, GitHub checkpoint 
 - `backend/tests/test_providers.py`
 - `backend/tests/test_scoring.py`
 - `docs/BUILD_LOG.md`
+- **Commit:** `e4a6390` (pushed to `origin/main`)
+
+---
+
+## M6–M9 (Frontend) — Research Workspace, Evidence Cards, Compare Matrix, GIS Bridge & Research Brief
+
+- **Goal:** Build the map-centric TerraSight Property Intelligence UI (`ResearchWorkspace`), reusable `PropertyFormModal`, side-by-side trade-off `CompareView` (sticky headers, container-query responsive table, no misleading guaranteed winner), `SourcesView` (data source registry + integration checklist), print/PDF Research Brief + CSV export, and preserve the complete existing Sentinel-2 GIS Lab behind the top-bar workspace switcher.
+- **Date:** 2026-12-28
+
+### Verification
+- Frontend lint (`oxlint`): **0 warnings, 0 errors** across 25 files.
+- Frontend build (`vite build`): **Passed** (6.38s; `dist/assets/index-*.js` 599.85 kB, CSS 64.45 kB).
+- Accessibility: semantic `role="tablist"` with non-color-only border underline, `role="region"` + `tabIndex={0}` on scrollable comparison table, keyboard-accessible property cards, and icon+text trust status badges.
+
+### Changed Files
+- `frontend/src/api/propertyClient.js`
+- `frontend/src/components/PropertyFormModal.jsx`
+- `frontend/src/components/ResearchWorkspace.jsx`
+- `frontend/src/components/CompareView.jsx`
+- `frontend/src/components/SourcesView.jsx`
+- `frontend/src/components/TopBar.jsx`
+- `frontend/src/App.jsx`
+- `docs/BUILD_LOG.md`

@@ -20,7 +20,16 @@ const MODES = [
   { id: 'sample', label: 'Samples', icon: MapPin, title: 'Click map to place ground-truth accuracy pins' },
 ]
 
+const WORKSPACE_TABS = [
+  { id: 'research', label: 'Research', title: 'Property intelligence workspace' },
+  { id: 'compare', label: 'Compare', title: 'Side-by-side trade-off comparison' },
+  { id: 'gis', label: 'GIS Lab', title: 'Full Sentinel-2 AMCBI & wetland analysis workbench' },
+  { id: 'sources', label: 'Sources', title: 'Data source registry & integration status' },
+]
+
 export default function TopBar({
+  workspaceView = 'research',
+  onWorkspaceViewChange,
   health,
   mapMode,
   onMapModeChange,
@@ -73,17 +82,19 @@ export default function TopBar({
   const geeConnected = health?.earth_engine === 'connected'
 
   return (
-    <header className="topbar">
+    <header className="topbar no-print">
       <div className="topbar-left">
-        <button
-          type="button"
-          className={`icon-btn ${leftDockOpen ? 'icon-btn--active' : ''}`}
-          onClick={onToggleLeftDock}
-          title="Toggle configuration dock"
-          aria-label="Toggle configuration dock"
-        >
-          <PanelLeft size={16} />
-        </button>
+        {workspaceView === 'gis' && (
+          <button
+            type="button"
+            className={`icon-btn ${leftDockOpen ? 'icon-btn--active' : ''}`}
+            onClick={onToggleLeftDock}
+            title="Toggle configuration dock"
+            aria-label="Toggle configuration dock"
+          >
+            <PanelLeft size={16} />
+          </button>
+        )}
 
         <div className="brand-mark">
           <svg width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -103,6 +114,24 @@ export default function TopBar({
       </div>
 
       <div className="topbar-center">
+        <div className="workspace-tabs" role="tablist" aria-label="TerraSight workspace views">
+          {WORKSPACE_TABS.map((t) => (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={workspaceView === t.id}
+              className="workspace-tab"
+              title={t.title}
+              onClick={() => onWorkspaceViewChange?.(t.id)}
+            >
+              {t.label}
+            </button>
+          ))}
+        </div>
+
+        {workspaceView === 'gis' && (
+          <>
         <div className="geo-search" ref={searchRef}>
           <Search size={14} className="geo-search-icon" />
           <input
@@ -179,18 +208,22 @@ export default function TopBar({
             )
           })}
         </nav>
+          </>
+        )}
       </div>
 
       <div className="topbar-right">
-        <button
-          type="button"
-          className="benchmark-pill"
-          onClick={onLoadBenchmarkPreview}
-          title="Load locally verified Bhoj Wetland 2017–2024 & Paper Table 3 benchmark data"
-        >
-          <Sparkles size={13} />
-          <span>Paper Benchmark</span>
-        </button>
+        {workspaceView === 'gis' && (
+          <button
+            type="button"
+            className="benchmark-pill"
+            onClick={onLoadBenchmarkPreview}
+            title="Load locally verified Bhoj Wetland 2017–2024 & Paper Table 3 benchmark data"
+          >
+            <Sparkles size={13} />
+            <span>Paper Benchmark</span>
+          </button>
+        )}
 
         <div
           className={`gee-status ${geeConnected ? 'gee-status--ok' : 'gee-status--warn'}`}
@@ -204,16 +237,18 @@ export default function TopBar({
           <span>{geeConnected ? 'GEE Live' : 'GEE Offline'}</span>
         </div>
 
-        <button
-          type="button"
-          className={`icon-btn ${rightDrawerOpen ? 'icon-btn--active' : ''}`}
-          onClick={onToggleRightDrawer}
-          disabled={!hasResult}
-          title="Toggle analytics drawer"
-          aria-label="Toggle analytics drawer"
-        >
-          <PanelRight size={16} />
-        </button>
+        {workspaceView === 'gis' && (
+          <button
+            type="button"
+            className={`icon-btn ${rightDrawerOpen ? 'icon-btn--active' : ''}`}
+            onClick={onToggleRightDrawer}
+            disabled={!hasResult}
+            title="Toggle analytics drawer"
+            aria-label="Toggle analytics drawer"
+          >
+            <PanelRight size={16} />
+          </button>
+        )}
       </div>
     </header>
   )

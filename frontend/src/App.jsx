@@ -6,6 +6,17 @@ import MapView from './components/MapView'
 import AnalyticsDrawer from './components/AnalyticsDrawer'
 import AnalysisOverlay from './components/AnalysisOverlay'
 import EarthLoader from './components/EarthLoader'
+import ResearchWorkspace from './components/ResearchWorkspace'
+import CompareView from './components/CompareView'
+import SourcesView from './components/SourcesView'
+import {
+  createProperty,
+  deleteProperty,
+  listProfiles,
+  listProperties,
+  loadDemoWorkspace,
+  updateProperty,
+} from './api/propertyClient'
 import {
   checkHealth,
   downloadExport,
@@ -36,6 +47,11 @@ const DEFAULTS = {
 }
 
 export default function App() {
+  const [workspaceView, setWorkspaceView] = useState('research')
+  const [properties, setProperties] = useState([])
+  const [profiles, setProfiles] = useState([])
+  const [selectedPropertyId, setSelectedPropertyId] = useState(null)
+
   const [health, setHealth] = useState(null)
   const [benchmarks, setBenchmarks] = useState(null)
 
@@ -95,7 +111,44 @@ export default function App() {
     fetchBenchmarks()
       .then(setBenchmarks)
       .catch(() => {})
+    listProperties()
+      .then((res) => {
+        const items = res.properties || []
+        setProperties(items)
+        if (items.length > 0) setSelectedPropertyId(items[0].id)
+      })
+      .catch(() => {})
+    listProfiles()
+      .then(setProfiles)
+      .catch(() => {})
   }, [])
+
+  const handleCreateProperty = async (payload) => {
+    const created = await createProperty(payload)
+    setProperties((prev) => [created, ...prev])
+    setSelectedPropertyId(created.id)
+  }
+
+  const handleUpdateProperty = async (id, updates) => {
+    const updated = await updateProperty(id, updates)
+    setProperties((prev) => prev.map((p) => (p.id === id ? updated : p)))
+  }
+
+  const handleDeleteProperty = async (id) => {
+    await deleteProperty(id)
+    setProperties((prev) => {
+      const next = prev.filter((p) => p.id !== id)
+      if (selectedPropertyId === id) setSelectedPropertyId(next[0]?.id || null)
+      return next
+    })
+  }
+
+  const handleLoadDemo = async () => {
+    const res = await loadDemoWorkspace()
+    const items = res.properties || []
+    setProperties(items)
+    if (items.length > 0 && !selectedPropertyId) setSelectedPropertyId(items[0].id)
+  }
 
   const handleAoiChange = useCallback((geometry) => {
     setAoi(geometry)
@@ -390,6 +443,8 @@ export default function App() {
   return (
     <div className="workbench">
       <TopBar
+        workspaceView={workspaceView}
+        onWorkspaceViewChange={setWorkspaceView}
         health={health}
         mapMode={mapMode}
         onMapModeChange={setMapMode}
@@ -405,6 +460,28 @@ export default function App() {
         activeSiteName={activeSiteName}
       />
 
+      {workspaceView === 'research' && (
+        <ResearchWorkspace
+          properties={properties}
+          profiles={profiles}
+          selectedId={selectedPropertyId}
+          onSelectProperty={setSelectedPropertyId}
+          onCreateProperty={handleCreateProperty}
+          onUpdateProperty={handleUpdateProperty}
+          onDeleteProperty={handleDeleteProperty}
+          onLoadDemo={handleLoadDemo}
+          onOpenCompare={() => setWorkspaceView('compare')}
+          onOpenGisLab={() => setWorkspaceView('gis')}
+        />
+      )}
+
+      {workspaceView === 'compare' && (
+        <CompareView properties={properties} profiles={profiles} />
+      )}
+
+      {workspaceView === 'sources' && <SourcesView />}
+
+      {workspaceView === 'gis' && (
       <div className="workspace">
         {leftDockOpen && (
           <ControlDock
@@ -555,6 +632,7 @@ export default function App() {
           />
         )}
       </div>
+      )}
     </div>
   )
 }
