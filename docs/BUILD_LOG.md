@@ -81,3 +81,22 @@ Tracks milestone execution, test verification, changed files, GitHub checkpoint 
 - `backend/app/main.py`
 - `backend/tests/test_properties_db.py`
 - `docs/BUILD_LOG.md`
+- **Commit:** `0eda652` (pushed to `origin/main`)
+
+---
+
+## M3–M5 (Backend) — Provider Adapters, POI Evidence & Explainable Score Engine
+
+- **Goal:** Add isolated geocoding & OpenStreetMap Overpass POI adapters with SQLite caching and honest offline degradation (`backend/app/services/providers.py`), deterministic multi-criteria scoring engine that separates suitability score from evidence coverage % (`backend/app/services/scoring.py`), data source registry, integration status endpoint, and CSV brief export.
+- **Date:** 2026-12-28
+
+### Verification
+- Backend tests (`pytest tests/ -q`): **82 passed, 1 warning** (6.05s), covering coordinate parsing, haversine sanity, offline fallback, secret hygiene, unknown-data coverage honesty, deterministic profile weighting, and trade-off comparison.
+
+### Changed Files
+- `backend/app/services/providers.py`
+- `backend/app/services/scoring.py`
+- `backend/app/routers/properties.py`
+- `backend/tests/test_providers.py`
+- `backend/tests/test_scoring.py`
+- `docs/BUILD_LOG.md`
