@@ -7,9 +7,10 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
-from app import config
+from app import config, db
 from app.models.schemas import HealthResponse
 from app.routers.change_detection import router as change_detection_router
+from app.routers.properties import router as properties_router
 from app.services.gee_auth import initialize_earth_engine
 from app.services.imagery import SEASON_DEFINITIONS, latest_complete_season_year
 
@@ -18,6 +19,8 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    db.init_db()
+    logger.info("TerraSight SQLite property store initialized.")
     try:
         initialize_earth_engine()
         logger.info("Earth Engine initialized.")
@@ -58,6 +61,7 @@ async def add_timing_header(request: Request, call_next):
 
 
 app.include_router(change_detection_router)
+app.include_router(properties_router)
 
 
 @app.get("/health", response_model=HealthResponse)

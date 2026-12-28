@@ -62,3 +62,22 @@ Tracks milestone execution, test verification, changed files, GitHub checkpoint 
 - `frontend/src/components/TopBar.jsx`
 - `frontend/src/components/EvidenceBadge.jsx`
 - `docs/BUILD_LOG.md`
+- **Commit:** `97f4c85` (pushed to `origin/main`)
+
+---
+
+## M2 — Property Workspace (SQLite Persistence & CRUD API)
+
+- **Goal:** Add lightweight SQLite persistence (`backend/app/db.py`), strict Pydantic validation (`backend/app/models/property_schemas.py`), CRUD API (`/api/properties`, `/api/properties/load-demo`, `/api/profiles`), 4 clearly-labeled demo properties in Bhopal / Bhoj Wetland, and 4 built-in decision profiles.
+- **Date:** 2026-12-28
+
+### Verification
+- Backend tests (`pytest tests/ -q`): **73 passed, 1 warning** (4.96s), including isolated SQLite persistence, demo-preservation, CRUD lifecycle, and HTTP validation tests (lat/lon bounds rejected with 422).
+
+### Changed Files
+- `backend/app/db.py`
+- `backend/app/models/property_schemas.py`
+- `backend/app/routers/properties.py`
+- `backend/app/main.py`
+- `backend/tests/test_properties_db.py`
+- `docs/BUILD_LOG.md`
