@@ -240,7 +240,7 @@ def export_csv(analysis_id: str) -> Response:
     return Response(
         content=csv_text,
         media_type="text/csv; charset=utf-8",
-        headers={"Content-Disposition": f'attachment; filename="mapmaxxing_report_{y1}_{y2}.csv"'},
+        headers={"Content-Disposition": f'attachment; filename="terrasight_report_{y1}_{y2}.csv"'},
     )
 
 
@@ -248,7 +248,7 @@ def _download_layer(layer_name: str, export_url: str) -> tuple[str, bytes]:
     parsed_url = urlparse(export_url)
     if parsed_url.scheme != "https" or parsed_url.hostname != EARTH_ENGINE_DOWNLOAD_HOST:
         raise ValueError(f"Invalid Earth Engine export URL for {layer_name}")
-    request = Request(export_url, headers={"User-Agent": "mapmaxxing/2.0"})
+    request = Request(export_url, headers={"User-Agent": "terrasight/0.3"})
     with urlopen(request, timeout=LAYER_DOWNLOAD_TIMEOUT_SECONDS) as download:
         return layer_name, download.read()
 
@@ -370,7 +370,7 @@ def download_export(job_id: str) -> FileResponse:
     return FileResponse(
         EXPORT_DIR / job["filename"],
         media_type="application/zip",
-        filename=f"mapmaxxing_{fmt}_layers.zip",
+        filename=f"terrasight_{fmt}_layers.zip",
     )
 
 

@@ -64,7 +64,7 @@ def test_health_and_benchmarks_endpoints():
     health = client.get("/health")
     assert health.status_code == 200
     body = health.json()
-    assert body["version"] == "0.2.0"
+    assert body["version"] == "0.3.0"
     assert "dry_post_monsoon" in body["latest_years"]
 
     bench = client.get("/api/benchmarks")

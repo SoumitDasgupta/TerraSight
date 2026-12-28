@@ -38,3 +38,27 @@ Tracks milestone execution, test verification, changed files, GitHub checkpoint 
 - `.gitignore`
 - `frontend/.env.example`
 - `docs/BUILD_LOG.md`
+- **Commit:** `014e4d4` (pushed to `origin/main`)
+
+---
+
+## M1 — Product Foundation
+
+- **Goal:** Establish TerraSight Property Intelligence branding, design tokens, reusable non-color-only trust/evidence status badges (`Live`, `Cached`, `User-entered`, `Demo`, `Modeled`, `Unavailable`), and clean workspace CSS foundation while keeping all existing GIS/satellite functionality intact.
+- **Date:** 2026-12-28
+
+### Verification
+- Backend tests (`pytest tests/ -q` after updating `test_api_routes.py` version assertion to `0.3.0`): **69 passed** (0 failures).
+- Frontend lint (`oxlint`): **0 warnings, 0 errors**.
+- Frontend build (`vite build`): **Passed**.
+
+### Changed Files
+- `backend/app/main.py`
+- `backend/app/routers/change_detection.py`
+- `backend/tests/test_api_routes.py`
+- `frontend/index.html`
+- `frontend/src/main.jsx`
+- `frontend/src/terrasight.css`
+- `frontend/src/components/TopBar.jsx`
+- `frontend/src/components/EvidenceBadge.jsx`
+- `docs/BUILD_LOG.md`

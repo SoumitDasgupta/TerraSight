@@ -28,13 +28,13 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="MapMaxxing · Urban Change & Wetland Encroachment API",
+    title="TerraSight · Real Estate Location Intelligence API",
     description=(
-        "AMCBI-based bi-temporal & multi-year urban change detection, multi-index spectral "
-        "benchmarking (AMCBI/NDBI/NBI/BAEI), Pontius accuracy assessment, and wetland "
-        "encroachment profiling over Copernicus Sentinel-2 imagery."
+        "Evidence-led real estate location intelligence workspace combining property due diligence, "
+        "transparent multi-criteria scoring, OpenStreetMap neighborhood context, and Sentinel-2 "
+        "AMCBI urban-change & wetland screening workflows."
     ),
-    version="0.2.0",
+    version="0.3.0",
     lifespan=lifespan,
 )
 
@@ -72,7 +72,7 @@ def health() -> HealthResponse:
         return HealthResponse(
             status="ok",
             earth_engine="connected",
-            version="0.2.0",
+            version="0.3.0",
             latest_years=latest_years,
             detail={"test_computation": value},
         )
@@ -80,7 +80,7 @@ def health() -> HealthResponse:
         return HealthResponse(
             status="degraded",
             earth_engine="unavailable",
-            version="0.2.0",
+            version="0.3.0",
             latest_years=latest_years,
             detail=str(exc),
         )

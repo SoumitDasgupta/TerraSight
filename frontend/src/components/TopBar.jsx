@@ -94,9 +94,9 @@ export default function TopBar({
             <path d="M23 36L32 32L41 36L32 45L23 36Z" fill="#ff2d2d" fillOpacity="0.95" />
           </svg>
           <div className="brand-copy">
-            <span className="brand-name">MapMaxxing</span>
+            <span className="brand-name">TerraSight</span>
             <span className="brand-sub">
-              AMCBI · S2 L2A{activeSiteName ? ` · ${activeSiteName}` : ''}
+              Location Intelligence{activeSiteName ? ` · ${activeSiteName}` : ''}
             </span>
           </div>
         </div>
